@@ -127,7 +127,7 @@ public class Teleop extends OpMode {
         if (shooter.ready()) {
             telemetry.addLine("shooter running at full speed");
         }
-        if (intake.runWithTransfer.isScheduled()) {
+        if (intake.ready()) {
             telemetry.addLine("intake running");
         }
         telemetry.addData("target speed (rps)",shooter.getTargetSpeed());

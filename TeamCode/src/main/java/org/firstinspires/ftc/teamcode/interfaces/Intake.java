@@ -18,6 +18,10 @@ public class Intake {
         // this.flowerKiller = flowerKiller;
     }
 
+    public boolean ready() {
+        return intakeMotor.getPower() > 0.95 && transferUnit.ready();
+    }
+
     public Command runWithTransfer = Command.build()
             .setStart(() -> {
                 intakeMotor.setPower(1);

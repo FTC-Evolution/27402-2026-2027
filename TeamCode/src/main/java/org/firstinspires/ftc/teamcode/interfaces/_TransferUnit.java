@@ -10,6 +10,10 @@ public class _TransferUnit {
         this.transferUnitMotor = transferUnitMotor;
     }
 
+    public boolean ready() {
+        return transferUnitMotor.getPower() > 0.95;
+    }
+
     Command run = Command.build()
             .setStart(() -> {
                 this.transferUnitMotor.setPower(1);
