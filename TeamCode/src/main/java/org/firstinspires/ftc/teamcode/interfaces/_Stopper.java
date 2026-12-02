@@ -8,11 +8,13 @@ public class _Stopper {
 
     protected Servo stopperServo;
 
-    protected double REST_POSITION = 20;
-    protected double OPEN_POSITION = 50;
+    protected double REST_POSITION = 0;
+    protected double OPEN_POSITION = 0.5;
 
     public _Stopper(Servo stopperServo) {
+
         this.stopperServo = stopperServo;
+        stopperServo.setPosition(REST_POSITION);
     }
 
     public void setPosition(double pos) {
@@ -24,15 +26,12 @@ public class _Stopper {
     }
 
     public Command open = Command.build()
-            .setStart(() -> {
-                setPosition(OPEN_POSITION);
-            })
-            .setExecute(() -> {
-                setPosition(OPEN_POSITION);
-            })
-            .setDone(() -> {
-                return true;
-            });
+                .setStart(() -> {
+                    setPosition(OPEN_POSITION);
+                })
+                .setDone(() -> {
+                    return true;
+                });
     public Command rest = Command.build()
             .setStart(() -> {
                 setPosition(REST_POSITION);

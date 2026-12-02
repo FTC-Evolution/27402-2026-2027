@@ -81,6 +81,14 @@ public class Teleop extends OpMode {
             schedule(intake.stopAll);
         }
 
+        if (gamepad2.circleWasPressed()) {
+            schedule(shooter.stopper.open);
+        }
+        if (gamepad2.circleWasReleased()) {
+            schedule(shooter.stopper.rest);
+        }
+
+
         if (gamepad1.circle) {
 
             // range 0-270 pour les degres trust
@@ -125,6 +133,8 @@ public class Teleop extends OpMode {
         telemetry.addData("target velocity",shooter.getTargetVelocity());
         telemetry.addData("current speed",shooter.getCurrentSpeed());
         telemetry.addData("current velocity", shooter.getCurrentVelocity());
+        telemetry.addLine();
+        telemetry.addData("Stopper position",shooter.stopper.getCurrentPosition());
 
         if (follower.currentPath() != null) {
             telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());

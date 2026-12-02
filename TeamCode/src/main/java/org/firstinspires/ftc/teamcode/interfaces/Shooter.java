@@ -9,7 +9,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class Shooter {
     // protected DcMotorEx nectarMotor;
     protected DcMotorEx pollenMotor;
-    protected _Stopper stopper;
+    public _Stopper stopper;
 
     public static final double     SHOOTER_TICKS_PER_REV  = 28;
 
