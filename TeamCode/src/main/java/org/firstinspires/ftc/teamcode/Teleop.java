@@ -13,6 +13,7 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -43,6 +44,7 @@ public class Teleop extends OpMode {
         follower.update();
 
         shooter = new Shooter(hardwareMap.get(DcMotorEx.class, "shooter"),hardwareMap.get(Servo.class,"stopper"));
+        intake = new Intake(hardwareMap.get(DcMotor.class, "intake"),hardwareMap.get(DcMotor.class,"transferUnit"));
         Brain = new Brain(hardwareMap.get(IMU.class, "imu"));
     }
 
