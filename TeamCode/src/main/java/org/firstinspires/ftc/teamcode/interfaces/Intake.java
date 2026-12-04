@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.interfaces;
 
+import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import com.pedropathing.ivy.Command;
@@ -42,4 +43,12 @@ public class Intake {
             .setDone(() -> {
                 return transferUnit.stop.done() && intakeMotor.getPower() < 0.025;
             });
+
+    public Command runFor(double ms) {
+        return sequential(
+                runWithTransfer,
+                waitMs(ms),
+                stopAll
+        );
+    }
 }

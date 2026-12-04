@@ -1,5 +1,9 @@
 package org.firstinspires.ftc.teamcode.interfaces;
 
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -78,5 +82,12 @@ public class Shooter {
                 .setDone(() -> {
                     return true;
                 });
+    public Command runFor(double ms) {
+        return sequential(
+                shoot,
+                waitMs(ms),
+                stop
+        );
+    }
 
 }

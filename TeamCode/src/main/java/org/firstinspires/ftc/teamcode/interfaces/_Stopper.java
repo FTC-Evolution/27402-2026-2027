@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.interfaces;
 
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -42,4 +45,12 @@ public class _Stopper {
             .setDone(() -> {
                 return true;
             });
+
+    public Command openFor(double ms) {
+        return sequential(
+                open,
+                waitMs(ms),
+                rest
+        );
+    }
 }
