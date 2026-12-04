@@ -9,7 +9,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 public class Intake {
     protected DcMotor intakeMotor;
-    protected _TransferUnit transferUnit;
+    public _TransferUnit transferUnit;
     //protected final Servo flowerKiller;
     // indubitable approved
 

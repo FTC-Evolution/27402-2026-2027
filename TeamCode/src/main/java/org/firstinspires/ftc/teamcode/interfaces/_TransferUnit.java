@@ -17,7 +17,7 @@ public class _TransferUnit {
         return transferUnitMotor.getPower() > 0.95;
     }
 
-    Command run = Command.build()
+    public Command run = Command.build()
             .setStart(() -> {
                 this.transferUnitMotor.setPower(1);
             })
@@ -29,7 +29,7 @@ public class _TransferUnit {
             .setEnd(endCondition -> {
 
             });
-    Command stop = Command.build()
+    public Command stop = Command.build()
             .setStart(() -> {
                 this.transferUnitMotor.setPower(0);
             })
