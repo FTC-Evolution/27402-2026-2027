@@ -65,6 +65,7 @@ public class Shooter {
             .setStart(() -> {
                 // nectarMotor.setVelocity(0);
                 setVelocity(0);
+                schedule(stopper.rest);
             })
             .setDone(() -> {
                 return /* Math.abs(nectarMotor.getVelocity()) < 0.5 && */ Math.abs(getCurrentVelocity()) < SHOOTER_TICKS_PER_REV;
@@ -75,13 +76,13 @@ public class Shooter {
                 .setStart(() -> {
                     // nectarMotor.setVelocity(3000);
                     setVelocity(velocity);
+                    schedule(stopper.open);
                 })
                 .setExecute(() -> {
                     setVelocity(velocity);
                 })
-                .setDone(() -> {
-                    return true;
-                });
+                .setDone(this::ready);
+
     public Command runFor(double ms) {
         return sequential(
                 shoot,
