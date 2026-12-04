@@ -27,7 +27,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class Teleop extends OpMode {
     private Follower follower;
 
-    private Brain Brain;
+    private Brain brain;
     private Shooter shooter;
     private Intake intake;
 
@@ -45,7 +45,7 @@ public class Teleop extends OpMode {
 
         shooter = new Shooter(hardwareMap.get(DcMotorEx.class, "shooter"),hardwareMap.get(Servo.class,"stopper"));
         intake = new Intake(hardwareMap.get(DcMotor.class, "intake"),hardwareMap.get(DcMotor.class,"transferUnit"));
-        Brain = new Brain(hardwareMap.get(IMU.class, "imu"));
+        brain = new Brain(hardwareMap.get(IMU.class, "imu"));
     }
 
     @Override
@@ -53,7 +53,7 @@ public class Teleop extends OpMode {
         follower.update();
         Scheduler.execute();
         if (gamepad1.share) {
-            Brain.resetYaw();
+            brain.resetYaw();
         }
 
         // Shooter
