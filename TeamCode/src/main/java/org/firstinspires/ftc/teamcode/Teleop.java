@@ -11,6 +11,7 @@ import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -62,6 +63,11 @@ public class Teleop extends OpMode {
         shooter = new Shooter(hardwareMap.get(DcMotorEx.class, "shooter"),hardwareMap.get(Servo.class,"stopper"));
         intake = new Intake(hardwareMap.get(DcMotor.class, "intake"),hardwareMap.get(DcMotor.class,"transferUnit"));
         brain = new Brain(hardwareMap.get(IMU.class, "imu"));
+
+        hubs = hardwareMap.getAll(LynxModule.class);
+        for (LynxModule hub : hubs) {
+            hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
+        }
     }
 
     public void start() {
