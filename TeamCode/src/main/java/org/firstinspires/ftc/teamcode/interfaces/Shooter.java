@@ -17,7 +17,7 @@ public class Shooter {
 
     public static final double     SHOOTER_TICKS_PER_REV  = 28;
 
-    static final double BASE_REV_PER_SECOND = 70;
+    static final double BASE_REV_PER_SECOND = 31;
     public double velocity = BASE_REV_PER_SECOND*SHOOTER_TICKS_PER_REV;
 
     // Controller pidController = Controller.pid(1,2,3);
