@@ -17,11 +17,16 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.interfaces.Brain;
 import org.firstinspires.ftc.teamcode.interfaces.Intake;
 import org.firstinspires.ftc.teamcode.interfaces.Shooter;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.OptionalDouble;
 
 @TeleOp(name="Teleop")
 public class Teleop extends OpMode {
@@ -36,6 +41,17 @@ public class Teleop extends OpMode {
 
     private boolean auto = false;
 
+    List<LynxModule> hubs;
+    private static ElapsedTime cycletime = new ElapsedTime();
+    private double[] averageCycle = {0,0,0,0,0,0,0,0,0,0};
+    private static ElapsedTime runtime = new ElapsedTime();
+    double lastLoopMs = 0;
+
+    int averageCycleTimeP = 0;
+    OptionalDouble averageCycleTimeMs;
+
+
+
     @Override
     public void init() {
         Scheduler.reset();
@@ -48,8 +64,27 @@ public class Teleop extends OpMode {
         brain = new Brain(hardwareMap.get(IMU.class, "imu"));
     }
 
+    public void start() {
+        runtime.reset();
+    }
+
     @Override
     public void loop() {
+        for (LynxModule hub : hubs) {
+            hub.clearBulkCache();
+        }
+        lastLoopMs = cycletime.milliseconds();
+
+        if (averageCycleTimeP<9) {
+            averageCycleTimeP++;
+        } else {
+            averageCycleTimeP = 0;
+        }
+        averageCycle[averageCycleTimeP] = lastLoopMs;
+
+        averageCycleTimeMs = Arrays.stream(averageCycle).average();
+
+        cycletime.reset();
         follower.update();
         Scheduler.execute();
         if (gamepad1.share) {
@@ -120,6 +155,9 @@ public class Teleop extends OpMode {
             ManualDrive.driveOrHold(follower,p);
         }
 
+        telemetry.addData("cycle (ms)",lastLoopMs);
+        telemetry.addData("ao10 cycle (s)", Math.round(averageCycleTimeMs.orElse(-1.0)));
+        telemetry.addData("runtime (ms)",runtime.seconds());
         telemetry.addData("x", follower.pose().x());
         telemetry.addData("y", follower.pose().y());
         telemetry.addData("heading (d)", Math.toDegrees(follower.pose().heading()));
