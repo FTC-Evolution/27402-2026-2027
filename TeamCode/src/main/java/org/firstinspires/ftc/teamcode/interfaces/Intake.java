@@ -44,9 +44,33 @@ public class Intake {
                 return transferUnit.stop.done() && intakeMotor.getPower() < 0.025;
             });
 
+    public Command outtake = Command.build()
+            .setStart(() -> {
+                intakeMotor.setPower(0.3);
+                sequential(transferUnit.run);
+                intakeMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+            })
+            .setExecute(() -> {
+                intakeMotor.setPower(0.3);
+            })
+            .setDone(() -> {
+                return true;
+            })
+            .setEnd(endCondition -> {
+                intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+            })
+            .requiring(intakeMotor);
     public Command runFor(double ms) {
         return sequential(
                 runWithTransfer,
+                waitMs(ms),
+                stopAll
+        );
+    }
+
+    public Command outtakeFor(double ms) {
+        return sequential(
+                outtake,
                 waitMs(ms),
                 stopAll
         );
