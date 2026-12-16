@@ -98,10 +98,10 @@ public class Teleop extends OpMode {
         }
 
         // Shooter
-        if (gamepad2.triangleWasPressed()) {
+        if (gamepad2.rightTriggerWasPressed()) {
             schedule(shooter.shoot);
         }
-        if (gamepad2.triangleWasReleased()) {
+        if (gamepad2.rightTriggerWasReleased()) {
             schedule(shooter.stop);
         }
         if (gamepad2.dpadUpWasPressed()) {
@@ -117,17 +117,23 @@ public class Teleop extends OpMode {
             shooter.velocity -= Shooter.SHOOTER_TICKS_PER_REV*5;
         }
 
-        if (gamepad2.squareWasPressed()) {
+        if (gamepad2.leftTriggerWasPressed()) {
             schedule(intake.runWithTransfer);
         }
-        if (gamepad2.squareWasReleased()) {
+        if (gamepad2.leftTriggerWasReleased()) {
             schedule(intake.stopAll);
         }
+        if (gamepad2.leftBumperWasPressed()) {
+            schedule(intake.transferUnit.run);
+        }
+        if (gamepad2.leftBumperWasReleased()) {
+            schedule(intake.transferUnit.stop);
+        }
 
-        if (gamepad2.circleWasPressed()) {
+        if (gamepad2.bWasPressed()) {
             schedule(shooter.stopper.open);
         }
-        if (gamepad2.circleWasReleased()) {
+        if (gamepad2.bWasReleased()) {
             schedule(shooter.stopper.rest);
         }
 
